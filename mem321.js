@@ -474,7 +474,7 @@ function memRef(n){ return String(meta(n).mv.r).replace(/(\d+)--(\d+)/g,function
 function memAskRef(n){ const k = MEM_BANK[n].ask; return '詩篇 ' + n + ':' + k[1] + (k[2] > k[1] ? '–' + k[2] : ''); }
 function memAskTxt(n){ const k = MEM_BANK[n].ask, t = D.txt[n] || []; return t.slice(k[1] - 1, k[2]).join(''); }   /* 答案直接取經文（和合本），不另外改寫 */
 function memAskHtml(n){ return `<p style="margin:0">「${esc(memAskTxt(n))}」</p><p class="muted sm" style="margin:6px 0 0">${esc(memAskRef(n))}</p>`; }
-function memQuiz(n){ try { return (PHP_ASSESS[n] && PHP_ASSESS[n].quiz) || []; } catch(e){ return []; } }
+function memQuiz(n){ try { if (+n === 99 && meta(99)) return [];   /* zf0102：題庫的 99 是全卷結業，不是第 99 篇的題 */ return (PHP_ASSESS[n] && PHP_ASSESS[n].quiz) || []; } catch(e){ return []; } }
 function memBlank(n){ let t = meta(n).mv.t; MEM_BANK[n].cloze.forEach(w => { t = t.replace(w, '\u0001' + w + '\u0002'); }); return t; }
 function memClozeHtml(n, open){
   const ref = memRef(n), i = ref.lastIndexOf(' '), bk = ref.slice(0, i), cv = ref.slice(i + 1);   /* 章節也要記：出處一起挖空 */
