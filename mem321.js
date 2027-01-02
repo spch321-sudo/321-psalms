@@ -256,7 +256,7 @@ const MEM_BANK = {
        pic: "喧嚷的人群中，一位孤單的禱告者抬頭呼求，天上雲層裂開，一道光照下來。" },
   84: { ask: ["詩人說，耶和華的居所何等怎樣？",1,1], cloze: ["一日","看門"],
        keys: [["居","你的居所何等可愛","84:1"],["雀","麻雀為自己找著房屋","84:3"],["日","在你的院宇住一日，勝似在別處住千日","84:10"]],
-       pic: "一隻小麻雀飛進殿裡，在祭壇旁築巢；殿門前，一位門徒微笑守著。" },
+       pic: "一隻小麻雀飛進殿裡，在祭壇旁築巢；殿門前，一位看門的人微笑守著。" },
   85: { ask: ["慈愛和誠實怎樣？",10,10], cloze: ["相遇","相親"],
        keys: [["赦","你赦免了你百姓的罪孽","85:2"],["遇","慈愛和誠實彼此相遇","85:10"],["路","公義要行在他面前，叫他的腳蹤成為可走的路","85:13"]],
        pic: "兩位站在十字路口的旅人，一位叫慈愛，一位叫誠實，兩人握手相遇。" },
@@ -474,7 +474,7 @@ function memRef(n){ return String(meta(n).mv.r).replace(/(\d+)--(\d+)/g,function
 function memAskRef(n){ const k = MEM_BANK[n].ask; return '詩篇 ' + n + ':' + k[1] + (k[2] > k[1] ? '–' + k[2] : ''); }
 function memAskTxt(n){ const k = MEM_BANK[n].ask, t = D.txt[n] || []; return t.slice(k[1] - 1, k[2]).join(''); }   /* 答案直接取經文（和合本），不另外改寫 */
 function memAskHtml(n){ return `<p style="margin:0">「${esc(memAskTxt(n))}」</p><p class="muted sm" style="margin:6px 0 0">${esc(memAskRef(n))}</p>`; }
-function memQuiz(n){ try { if (+n === 99 && meta(99)) return [];   /* zf0102：題庫的 99 是全卷結業，不是第 99 篇的題 */ return (PHP_ASSESS[n] && PHP_ASSESS[n].quiz) || []; } catch(e){ return []; } }
+function memQuiz(n){ try { if (+n === 99 && meta(99)) return (PHP_ASSESS[1099] && PHP_ASSESS[1099].quiz) || [];   /* ps99：題庫的 99 是全卷結業，第 99 篇用 1099 */ return (PHP_ASSESS[n] && PHP_ASSESS[n].quiz) || []; } catch(e){ return []; } }
 function memBlank(n){ let t = meta(n).mv.t; MEM_BANK[n].cloze.forEach(w => { t = t.replace(w, '\u0001' + w + '\u0002'); }); return t; }
 function memClozeHtml(n, open){
   const ref = memRef(n), i = ref.lastIndexOf(' '), bk = ref.slice(0, i), cv = ref.slice(i + 1);   /* 章節也要記：出處一起挖空 */

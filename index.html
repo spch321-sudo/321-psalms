@@ -5065,9 +5065,9 @@ const plain = el => (el || $('#view')).innerText.slice(0, 3000);
 /* ===== 路由 ===== */
 let R = { tab:'today', ch:0, sub:'' };
 /* zf0102：「上次讀到的章」只記真正的章（全卷結業自評的路由代號 99／999 不記）。zfLast()：存檔裡記錯時，改回做過的最後一章（沒有就第 1 章）。 */
-function zfLast(){ let n = 1; try { CH.forEach(c => { const a = S.assess && S.assess.ch && S.assess.ch[c.n]; if ((S.steps && S.steps[c.n] && S.steps[c.n].length) || (a && (a.quiz || a.hwDone))) n = c.n; }); } catch(e){} return n; }
+function zfLast(){ let n = 1; try { CH.forEach(c => { const a = S.assess && S.assess.ch && S.assess.ch[c.n === 99 ? 1099 : c.n]; if ((S.steps && S.steps[c.n] && S.steps[c.n].length) || (a && (a.quiz || a.hwDone))) n = c.n; }); } catch(e){} return n; }
 /* zf0102：自評分頁。題庫的鍵 99 是全卷結業，不是第 99 章（篇）的題；這一章沒有題目時顯示說明。 */
-function zfSelf(n, m){ const h = (n === 99 || typeof cSelf !== 'function') ? '' : cSelf(n, m); return h || `<div class="card" id="zf-noself"><p class="muted" style="margin:0;line-height:1.7">這一篇目前沒有測驗題。全卷結業自評請從「課程」清單最後一列進入。</p></div>`; }
+function zfSelf(n, m){ const h = typeof cSelf !== 'function' ? '' : cSelf((n === 99 && meta(99)) ? 1099 : n, m); return h || `<div class="card" id="zf-noself"><p class="muted" style="margin:0;line-height:1.7">這一篇目前沒有測驗題。全卷結業自評請從「課程」清單最後一列進入。</p></div>`; }
 function go(tab, ch, sub){ R = { tab, ch: ch || 0, sub: sub || '' }; if (ch && meta(ch)) { S.last = ch; save(); } render(); window.scrollTo(0, 0); }
 document.addEventListener('click', e => {
   const b = e.target.closest('nav.tabs button'); if (!b) return;
@@ -9594,8 +9594,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 })();
 </script>
 <script src="chat321.js?v=ch1225"></script>
-<script src="assess321.js?v=zf0102"></script>
-<script src="mem321.js?v=zf0102"></script>
+<script src="assess321.js?v=r30102"></script>
+<script src="mem321.js?v=r30102"></script>
 <script src="bgm321.js?v=bg1221h-sp1222"></script>
 <script id="RATE321">/* sp1222：語速改在手機端調整（playbackRate）；設定裡一改就立刻套到播放中的元素 */
 function ttsRateSyncAll(){
